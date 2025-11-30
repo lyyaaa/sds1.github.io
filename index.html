@@ -8,6 +8,8 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/normalize/5.0.0/normalize.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=ZCOOL+XiaoWei&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@700&display=swap">
     <style>
         * {
             box-sizing: border-box;
@@ -98,17 +100,70 @@
 
         #blessing {
             position: fixed; /* 固定定位，不受场景影响 */
-            left: 40px; /* 距离左边缘20px */
+            left: 80px; /* 距离左边缘20px */
             top: 40px; /* 距离上边缘20px */
             color: #f1d4d4; /* 浅色调，与雪花和背景协调 */
             font-family: "Ma Shan Zheng", cursive, sans-serif; /* 毛笔书法字体 */
             font-size: 20px; /* 适中大小 */
             line-height: 1.6; /* 行间距，提升可读性 */
-            text-shadow: 0 0 6px rgba(249, 237, 237, 0.8); /* 轻微发光，匹配场景特效 */
             z-index: 1000; /* 确保在3D场景之上 */
             pointer-events: none; /* 鼠标点击穿透，不影响交互 */
-            max-width: 400px; /* 限制宽度，避免文字过宽 */
+            max-width: 800px; /* 限制宽度，避免文字过宽 */
             opacity: 0.8; /* 轻微透明，融入场景 */
+        }
+
+         .christmas-card {
+            text-align: center;
+            position: relative;
+        }
+.bauble {
+            position: absolute;
+            top: -20px;
+            left: -30px;
+            font-size: 2rem;
+            color: #ffd166;
+            text-shadow: 0 2px 2px rgba(0,0,0,0.2);
+        }
+
+        /* 新增：图中右上角装饰叶 */
+        .decor-leaf {
+            position: absolute;
+            top: 0;
+            right: 0;
+            font-size: 1.5rem;
+            color: #2a9d8f;
+        }
+
+        /* 修改：标题字体+样式（匹配图中手写风格） */
+        .title1 {
+            font-family: 'Ma Shan Zheng', cursive;
+            font-weight: normal; /* 该字体粗体无差异，用normal */
+            font-size: 4.5rem; /* 放大字号，匹配图片标题大小 */
+            color: #d62828; /* 正红色，匹配图片标题色 */
+            line-height: 1.1; /* 缩小行间距，更紧凑 */
+            margin: 1rem 0 0.5rem;
+            /* 轻微文字阴影，模拟手写纸质感（非发光） */
+            text-shadow: 2px 2px 3px rgba(0, 0, 0, 0.05);
+        }
+
+        /* 新增：标题下方红色横线（匹配图中） */
+        .title-underline {
+            width: 80%;
+            height: 3px;
+            background-color: #d62828;
+            margin: 0 auto 2rem;
+            /* 模拟图中笔触感 */
+            border-radius: 0;
+            transform: rotate(-1deg);
+        }
+        .message {
+            font-family: 'Merry Christmas Sans', 'Oswald', sans-serif;
+            text-transform: uppercase;
+            font-weight: 700;
+            color: #759036;
+            text-align: center;
+            padding: 2rem;
+            font-size: 1.5rem; 
         }
 
 
@@ -158,7 +213,25 @@
     </div>
 
 
-    <div id="signature" style="display: none;">To——</div>
+    <div id="blessing" style="display: none;">
+        <div class="christmas-card">
+           <div class="bauble">🎄</div>
+            <!-- 新增：装饰叶（匹配图中右上角） -->
+            <div class="decor-leaf">🍃</div>
+            <!-- 修改：标题内容+样式 -->
+            <div class="title1">Merry<br>Christmas!</div>
+            <!-- 新增：标题下方横线 -->
+            <div class="title-underline"></div>
+            <div class="message">
+                MERRY CHRISTMAS! I HOPE<br>
+                YOU RECEIVE ONE<br>
+                BLESSING AFTER ANOTHER<br>
+                THIS COMING YEAR.
+            </div>
+        </div>
+    </div>
+
+    <div id="signature" style="display: none;">To江湘钰</div>
 
 
     <script id="rendered-js">
